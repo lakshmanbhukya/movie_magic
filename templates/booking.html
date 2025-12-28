@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}Reserve Seats - Movie Magic{% endblock %}
+
+{% block content %}
+<div class="fade-in" style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem;">
+    <div class="glass-panel" style="padding: 2.5rem; border-radius: 2rem;">
+        <!-- Header Section -->
+        <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--glass-border);">
+            <div style="background: linear-gradient(135deg, var(--primary), var(--accent)); padding: 1.5rem; border-radius: 1.5rem; box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);">
+                <i data-lucide="ticket" style="color: white; width: 36px; height: 36px;"></i>
+            </div>
+            <div>
+                <h1 style="font-size: 2.5rem; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 0.5rem;">Book Your <span class="text-gradient">Experience</span></h1>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; font-weight: 500;">Select your perfect seats for an unforgettable cinema experience.</p>
+            </div>
+        </div>
+
+        <form method="POST" id="bookingForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <!-- Movie Selection Grid -->
+            <div class="booking-section" style="margin-bottom: 3rem;">
+                <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text-primary);">Movie & Show Details</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group">
+                        <label for="movie_name">Select Movie</label>
+                        <select id="movie_name" name="movie_name" class="input-field" required>
+                            <option value="">Choose your movie...</option>
+                            <option value="Avengers: Endgame">Avengers: Endgame</option>
+                            <option value="The Dark Knight">The Dark Knight</option>
+                            <option value="Inception">Inception</option>
+                            <option value="Interstellar">Interstellar</option>
+                            <option value="The Matrix">The Matrix</option>
+                            <option value="Dune">Dune</option>
+                            <option value="Spider-Man: No Way Home">Spider-Man: No Way Home</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="theater_location">Cinema Location</label>
+                        <select id="theater_location" name="theater_location" class="input-field" required>
+                            <option value="">Choose location...</option>
+                            <option value="Mumbai, Andheri">Mumbai, Andheri</option>
+                            <option value="Delhi, Connaught Place">Delhi, Connaught Place</option>
+                            <option value="Bangalore, Koramangala">Bangalore, Koramangala</option>
+                            <option value="Chennai, T. Nagar">Chennai, T. Nagar</option>
+                            <option value="Pune, FC Road">Pune, FC Road</option>
+                            <option value="Hyderabad, Banjara Hills">Hyderabad, Banjara Hills</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="show_date">Show Date</label>
+                        <input type="date" id="show_date" name="show_date" class="input-field" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="show_time">Show Time</label>
+                        <select id="show_time" name="show_time" class="input-field" required>
+                            <option value="">Choose time...</option>
+                            <option value="10:00 AM">10:00 AM - Morning Show</option>
+                            <option value="1:30 PM">1:30 PM - Matinee</option>
+                            <option value="5:00 PM">5:00 PM - Evening Show</option>
+                            <option value="8:30 PM">8:30 PM - Night Show</option>
+                            <option value="11:00 PM">11:00 PM - Late Night</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seating Section -->
+            <div id="seatingSection" style="display: none; opacity: 0; transition: all 0.5s ease;">
+                <div class="booking-section" style="margin-bottom: 3rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text-primary);">Select Your Seats</h3>
+                    
+                    <div class="seating-container" style="background: rgba(15, 23, 42, 0.3); padding: 2.5rem; border-radius: 1.5rem; border: 1px solid var(--glass-border);">
+                        <!-- Screen -->
+                        <div class="screen-container" style="margin-bottom: 3rem; text-align: center;">
+                            <div class="screen" style="width: 80%; max-width: 600px; height: 100px; background: linear-gradient(to bottom, var(--accent), rgba(56, 189, 248, 0.3)); transform: perspective(500px) rotateX(-30deg); box-shadow: 0 5px 30px rgba(56, 189, 248, 0.6); margin: 0 auto; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5rem; font-size: 1.1rem;">SCREEN</div>
+                        </div>
+                        
+                        <!-- Seats Grid -->
+                        <div class="seats-grid" id="seatsGrid" style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.75rem; max-width: 700px; margin: 0 auto 2rem;">
+                            <!-- Seats will be generated by JS -->
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="legend" style="display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; padding: 1.5rem; background: rgba(15, 23, 42, 0.5); border-radius: 1rem; border: 1px solid var(--glass-border);">
+                            <div class="legend-item" style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);">
+                                <div class="seat" style="width: 24px; height: 24px; background: var(--available); border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.1);"></div>
+                                <span>Available</span>
+                            </div>
+                            <div class="legend-item" style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);">
+                                <div class="seat selected" style="width: 24px; height: 24px; background: var(--selected); border-radius: 6px; border: 1px solid white; box-shadow: 0 0 10px var(--selected);"></div>
+                                <span>Selected</span>
+                            </div>
+                            <div class="legend-item" style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);">
+                                <div class="seat reserved" style="width: 24px; height: 24px; background: var(--reserved); border-radius: 6px; opacity: 0.5; position: relative;"></div>
+                                <span>Reserved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="booking-summary" style="background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border); border-radius: 1.5rem; padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text-primary);">Booking Summary</h3>
+                    <div style="display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+                        <div>
+                            <div style="margin-bottom: 1rem;">
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem;">Selected Seats</p>
+                                <h4 id="selectedSeatsLabel" style="font-size: 1.3rem; font-weight: 800; color: var(--text-primary);">None Selected</h4>
+                                <input type="hidden" id="seat_numbers" name="seat_numbers" required>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem;">Price per Seat</p>
+                                <p style="font-size: 1rem; font-weight: 600; color: var(--accent);">$15.00</p>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Total Amount</p>
+                            <div style="display: flex; align-items: baseline; justify-content: flex-end; gap: 0.25rem;">
+                                <span style="font-size: 1.5rem; font-weight: 900; color: var(--accent);">$</span>
+                                <input type="number" id="total_price" name="total_price" step="0.01" readonly 
+                                       style="background: transparent; border: none; color: var(--success); font-size: 3rem; font-weight: 900; width: 120px; outline: none; text-align: right; font-family: inherit;" value="0.00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" id="bookBtn" class="btn btn-primary btn-xl" style="width: 100%; border-radius: 1.5rem; background: linear-gradient(135deg, var(--primary), var(--accent)); box-shadow: 0 15px 35px rgba(139, 92, 246, 0.4);" disabled>
+                    <i data-lucide="credit-card" style="width: 24px;"></i>
+                    Confirm Booking & Pay
+                    <span id="totalInButton" style="margin-left: 0.5rem; padding: 0.25rem 0.75rem; background: rgba(255,255,255,0.2); border-radius: 50px; font-size: 0.9rem;">$0.00</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+const grid = document.getElementById('seatsGrid');
+const seatInput = document.getElementById('seat_numbers');
+const priceInput = document.getElementById('total_price');
+const seatsLabel = document.getElementById('selectedSeatsLabel');
+const seatingSection = document.getElementById('seatingSection');
+const bookBtn = document.getElementById('bookBtn');
+const totalInButton = document.getElementById('totalInButton');
+const formElements = ['movie_name', 'theater_location', 'show_date', 'show_time'];
+const pricePerSeat = 15.00;
+
+let selectedSeats = [];
+let reservedSeats = [];
+
+// Generate Seat Grid
+function initGrid() {
+    grid.innerHTML = '';
+    const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    const cols = 10;
+
+    rows.forEach(row => {
+        for (let i = 1; i <= cols; i++) {
+            const seatId = row + i;
+            const seat = document.createElement('div');
+            seat.classList.add('seat');
+            seat.dataset.id = seatId;
+            seat.style.cssText = `
+                width: 40px;
+                height: 40px;
+                background: var(--available);
+                border-radius: 8px 8px 3px 3px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.7rem;
+                font-weight: 600;
+                color: rgba(255,255,255,0.6);
+            `;
+            seat.textContent = seatId;
+            
+            // Add seat base effect
+            seat.innerHTML += '<div style="position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%); width: 85%; height: 3px; background: rgba(0,0,0,0.4); border-radius: 2px;"></div>';
+            
+            if (reservedSeats.includes(seatId)) {
+                seat.classList.add('reserved');
+                seat.style.background = 'var(--reserved)';
+                seat.style.cursor = 'not-allowed';
+                seat.style.opacity = '0.5';
+                seat.innerHTML = '×<div style="position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%); width: 85%; height: 3px; background: rgba(0,0,0,0.4); border-radius: 2px;"></div>';
+            } else {
+                seat.onclick = () => toggleSeat(seat);
+                seat.onmouseenter = () => {
+                    if (!seat.classList.contains('selected')) {
+                        seat.style.background = 'var(--text-secondary)';
+                        seat.style.transform = 'scale(1.05)';
+                    }
+                };
+                seat.onmouseleave = () => {
+                    if (!seat.classList.contains('selected')) {
+                        seat.style.background = 'var(--available)';
+                        seat.style.transform = 'scale(1)';
+                    }
+                };
+            }
+            
+            grid.appendChild(seat);
+        }
+    });
+}
+
+function toggleSeat(seat) {
+    const id = seat.dataset.id;
+    if (selectedSeats.includes(id)) {
+        selectedSeats = selectedSeats.filter(s => s !== id);
+        seat.classList.remove('selected');
+        seat.style.background = 'var(--available)';
+        seat.style.boxShadow = 'none';
+        seat.style.border = '1px solid rgba(255, 255, 255, 0.1)';
+    } else {
+        selectedSeats.push(id);
+        seat.classList.add('selected');
+        seat.style.background = 'var(--selected)';
+        seat.style.boxShadow = '0 0 15px var(--selected)';
+        seat.style.border = '1px solid white';
+    }
+    updateUI();
+}
+
+function updateUI() {
+    seatInput.value = selectedSeats.join(', ');
+    seatsLabel.textContent = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None Selected';
+    const totalPrice = (selectedSeats.length * pricePerSeat).toFixed(2);
+    priceInput.value = totalPrice;
+    totalInButton.textContent = `$${totalPrice}`;
+    bookBtn.disabled = selectedSeats.length === 0;
+    
+    if (selectedSeats.length > 0) {
+        bookBtn.style.opacity = '1';
+        bookBtn.style.transform = 'translateY(0)';
+    } else {
+        bookBtn.style.opacity = '0.6';
+        bookBtn.style.transform = 'translateY(2px)';
+    }
+}
+
+async function fetchReserved() {
+    const params = new URLSearchParams({
+        movie: document.getElementById('movie_name').value,
+        theater: document.getElementById('theater_location').value,
+        date: document.getElementById('show_date').value,
+        time: document.getElementById('show_time').value
+    });
+
+    try {
+        const response = await fetch(`/get-reserved-seats?${params.toString()}`);
+        const data = await response.json();
+        reservedSeats = data.reserved_seats || [];
+        selectedSeats = []; // Reset on criteria change
+        initGrid();
+        updateUI();
+    } catch (e) {
+        console.error("Error fetching seats:", e);
+        reservedSeats = [];
+        initGrid();
+        updateUI();
+    }
+}
+
+function checkFormComplete() {
+    const isComplete = formElements.every(id => document.getElementById(id).value !== '');
+    if (isComplete) {
+        seatingSection.style.display = 'block';
+        setTimeout(() => {
+            seatingSection.style.opacity = '1';
+            seatingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+        fetchReserved();
+    } else {
+        seatingSection.style.opacity = '0';
+        setTimeout(() => {
+            if (seatingSection.style.opacity === '0') {
+                seatingSection.style.display = 'none';
+            }
+        }, 500);
+    }
+}
+
+// Event listeners
+formElements.forEach(id => {
+    const element = document.getElementById(id);
+    element.addEventListener('change', checkFormComplete);
+    element.addEventListener('input', checkFormComplete);
+});
+
+// Set minimum date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('show_date').setAttribute('min', today);
+
+// Initialize
+updateUI();
+</script>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %} {% block title %}Movie Magic - Premium Cinema
+Experience{% endblock %} {% block content %}
+<div class="hero fade-in">
+  <h1
+    class="font-black text-gradient"
+    style="
+      font-size: var(--size-hero);
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+    "
+  >
+    EXPERIENCE<br />CINEMA MAGIC
+  </h1>
+  <p
+    class="text-secondary text-xl font-bold"
+    style="margin: 2.5rem auto 4rem; max-width: 700px; line-height: 1.5"
+  >
+    Step into a world of premium entertainment. Book your journey to the big
+    screen with our elite digital reservation system.
+  </p>
+  <div class="d-flex justify-content-center gap-4">
+    <a href="/register" class="btn btn-primary btn-l shadow-lg">
+      Join the Elite Club
+      <i data-lucide="sparkles" style="width: 24px"></i>
+    </a>
+    <a href="/login" class="btn btn-outline btn-l">
+      Sign In to Account
+      <i data-lucide="log-in" style="width: 24px"></i>
+    </a>
+  </div>
+</div>
+
+<div class="fade-in" style="margin-top: var(--space-12)">
+  <div
+    style="
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: var(--space-8);
+    "
+  >
+    <div
+      class="glass-panel"
+      style="padding: var(--space-12); text-align: center"
+    >
+      <div
+        style="
+          background: linear-gradient(
+            135deg,
+            rgba(139, 92, 246, 0.2),
+            transparent
+          );
+          width: 80px;
+          height: 80px;
+          border-radius: 2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto var(--space-6);
+        "
+      >
+        <i
+          data-lucide="zap"
+          style="color: var(--primary); width: 40px; height: 40px"
+        ></i>
+      </div>
+      <h3 class="text-2xl font-black mb-4">Instant Access</h3>
+      <p class="text-secondary">
+        Skip the queues and secure your seats in real-time with our high-speed
+        reservation engine.
+      </p>
+    </div>
+
+    <div
+      class="glass-panel"
+      style="padding: var(--space-12); text-align: center"
+    >
+      <div
+        style="
+          background: linear-gradient(
+            135deg,
+            rgba(56, 189, 248, 0.2),
+            transparent
+          );
+          width: 80px;
+          height: 80px;
+          border-radius: 2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto var(--space-6);
+        "
+      >
+        <i
+          data-lucide="layout"
+          style="color: var(--accent); width: 40px; height: 40px"
+        ></i>
+      </div>
+      <h3 class="text-2xl font-black mb-4">Interactive Hall</h3>
+      <p class="text-secondary">
+        Visualize your experience with our advanced 3D seating plan and dynamic
+        view selection.
+      </p>
+    </div>
+
+    <div
+      class="glass-panel"
+      style="padding: var(--space-12); text-align: center"
+    >
+      <div
+        style="
+          background: linear-gradient(
+            135deg,
+            rgba(16, 185, 129, 0.2),
+            transparent
+          );
+          width: 80px;
+          height: 80px;
+          border-radius: 2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto var(--space-6);
+        "
+      >
+        <i
+          data-lucide="shield-check"
+          style="color: var(--success); width: 40px; height: 40px"
+        ></i>
+      </div>
+      <h3 class="text-2xl font-black mb-4">Secured VIP</h3>
+      <p class="text-secondary">
+        Your data is protected with military-grade encryption and secure digital
+        identity management.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

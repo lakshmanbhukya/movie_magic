@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Join Movie Magic - Premium Registry{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 6rem auto; position: relative;">
+    <!-- Decorative effect -->
+    <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: var(--primary); filter: blur(100px); opacity: 0.2; z-index: -1;"></div>
+    
+    <div class="glass-panel" style="padding: 3.5rem 2.5rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <div style="background: linear-gradient(135deg, var(--primary), var(--accent)); width: 64px; height: 64px; border-radius: 1.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+                <i data-lucide="sparkles" style="color: white; width: 30px; height: 30px;"></i>
+            </div>
+            <h2 style="font-size: 2.25rem; font-weight: 900; margin-bottom: 0.75rem; letter-spacing: -0.02em;">Digital Membership</h2>
+            <p style="color: var(--text-secondary); font-size: 1rem;">Join the elite club for the best cinema experiences.</p>
+        </div>
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input type="text" id="first_name" name="first_name" class="input-field" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" id="last_name" name="last_name" class="input-field" placeholder="Doe" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Professional Email</label>
+                <input type="email" id="email" name="email" class="input-field" placeholder="john@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="input-field" placeholder="+1 234 567 890" required>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 2.5rem;">
+                <label for="password">Create Password</label>
+                <input type="password" id="password" name="password" class="input-field" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; border-radius: 1rem;">
+                Create Membership
+                <i data-lucide="user-plus" style="width: 20px;"></i>
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); color: var(--text-secondary); font-size: 0.95rem;">
+            Already a member? <a href="/login" style="color: var(--primary); text-decoration: none; font-weight: 700; border-bottom: 1px solid transparent; transition: all 0.3s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='transparent'">Sign in instead</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

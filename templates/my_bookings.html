@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}My Digital Tickets - Movie Magic{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="font-black" style="font-size: var(--size-4xl); letter-spacing: -0.02em;">My <span class="text-gradient">Collection</span></h1>
+            <p class="text-secondary text-lg">Your repository of cinematic experiences.</p>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">
+            <i data-lucide="arrow-left" style="width: 18px;"></i>
+            Back to Hub
+        </a>
+    </div>
+
+    {% if bookings %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: var(--space-8);">
+            {% for booking in bookings %}
+                <div class="glass-panel" style="padding: 0; overflow: hidden; position: relative;">
+                    <!-- Status Badge -->
+                    <div style="position: absolute; top: var(--space-4); right: var(--space-4); z-index: 10;">
+                        <span class="text-xs font-bold" style="padding: 0.5rem 1rem; border-radius: 2rem; background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); backdrop-filter: blur(8px);">
+                            CONFIRMED
+                        </span>
+                    </div>
+
+                    <div class="flex" style="flex-direction: column;">
+                        <!-- Ticket Header -->
+                        <div style="padding: var(--space-8); background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), transparent);">
+                            <h3 class="text-2xl font-black mb-1">{{ booking.movie_name }}</h3>
+                            <div class="flex items-center gap-2 text-secondary text-sm">
+                                <i data-lucide="map-pin" style="width: 14px;"></i>
+                                {{ booking.theater_location }}
+                            </div>
+                        </div>
+
+                        <!-- Ticket Body -->
+                        <div style="padding: var(--space-8); border-top: 1px dashed var(--glass-border); position: relative;">
+                            <!-- Punch holes (visual) -->
+                            <div style="position: absolute; top: -10px; left: -10px; width: 20px; height: 20px; background: var(--bg-dark); border-radius: 50%;"></div>
+                            <div style="position: absolute; top: -10px; right: -10px; width: 20px; height: 20px; background: var(--bg-dark); border-radius: 50%;"></div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-bottom: var(--space-6);">
+                                <div>
+                                    <p class="text-xs text-secondary font-bold mb-1" style="text-transform: uppercase;">Date</p>
+                                    <p class="font-bold">{{ booking.show_date }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-secondary font-bold mb-1" style="text-transform: uppercase;">Time</p>
+                                    <p class="font-bold">{{ booking.show_time }}</p>
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <p class="text-xs text-secondary font-bold mb-1" style="text-transform: uppercase;">Seats</p>
+                                    <p class="font-bold text-lg" style="color: var(--accent);">{{ booking.seat_numbers }}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center" style="padding-top: var(--space-6); border-top: 1px solid var(--glass-border);">
+                                <div>
+                                    <p class="text-xs text-secondary font-bold" style="text-transform: uppercase;">Pass ID</p>
+                                    <p class="text-sm font-bold opacity-50">#{{ booking.booking_id[:8].upper() }}</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data={{ booking.booking_id }}&color=ffffff&bgcolor=00000000" 
+                                         alt="QR Code" style="width: 60px; height: 60px; opacity: 0.8;">
+                                </div>
+                            </div>
+                            
+                            <a href="/view-ticket/{{ booking.booking_id }}" class="btn btn-primary mt-4" style="width: 100%;">
+                                VIEW FULL PASS
+                                <i data-lucide="external-link" style="width: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="glass-panel" style="padding: var(--space-12); text-align: center;">
+            <div style="background: rgba(255, 255, 255, 0.05); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6);">
+                <i data-lucide="ticket" style="color: var(--text-secondary); width: 40px; height: 40px;"></i>
+            </div>
+            <h2 class="text-2xl font-black mb-2">No active journeys yet</h2>
+            <p class="text-secondary mb-8">Your ticket collection is empty. Start your next adventure today.</p>
+            <a href="/book-ticket" class="btn btn-primary btn-lg">
+                Explore Blockbusters
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

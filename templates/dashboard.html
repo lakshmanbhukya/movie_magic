@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Movie Magic Premium{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="glass-panel" style="padding: var(--space-8); margin-bottom: var(--space-8); background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(15, 23, 42, 0.8)); border: 1px solid var(--glass-border);">
+        <div class="flex justify-between items-center" style="flex-wrap: wrap; gap: var(--space-6);">
+            <div>
+                <h1 class="font-black mb-2" style="font-size: var(--size-4xl); letter-spacing: -0.04em;">Welcome back, <span class="text-gradient">{{ user_name }}</span>!</h1>
+                <p class="text-secondary text-lg">Your VIP cinema access is ready. What's on your mind today?</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="glass-panel" style="text-align: center; padding: var(--space-4) var(--space-6); background: rgba(15, 23, 42, 0.5); border-radius: 1.25rem;">
+                    <div class="font-black text-2xl" style="color: var(--primary);">0</div>
+                    <div class="text-xs text-secondary font-bold" style="text-transform: uppercase;">Active Tickets</div>
+                </div>
+                <div class="glass-panel" style="text-align: center; padding: var(--space-4) var(--space-6); background: rgba(15, 23, 42, 0.5); border-radius: 1.25rem;">
+                    <div class="font-black text-2xl" style="color: var(--accent);">500</div>
+                    <div class="text-xs text-secondary font-bold" style="text-transform: uppercase;">Club Points</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-12);">
+        <a href="/book-ticket" style="text-decoration: none; color: inherit;">
+            <div class="glass-panel" style="padding: var(--space-12); border-top: 4px solid var(--primary); height: 100%;">
+                <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), transparent); width: 60px; height: 60px; border-radius: 1.25rem; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-6);">
+                    <i data-lucide="ticket" style="color: var(--primary); width: 30px; height: 30px;"></i>
+                </div>
+                <h3 class="text-2xl font-black mb-4">Instant Booking</h3>
+                <p class="text-secondary" style="line-height: 1.6;">Browse the latest blockbusters and reserve your favorite seats in seconds.</p>
+                <div class="mt-4 flex items-center gap-2" style="color: var(--primary); font-weight: 700; font-size: var(--size-sm);">
+                    BOOK NOW <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </div>
+            </div>
+        </a>
+
+        <a href="/my-bookings" style="text-decoration: none; color: inherit;">
+            <div class="glass-panel" style="padding: var(--space-12); border-top: 4px solid var(--accent); height: 100%;">
+                <div style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), transparent); width: 60px; height: 60px; border-radius: 1.25rem; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-6);">
+                    <i data-lucide="calendar-check" style="color: var(--accent); width: 30px; height: 30px;"></i>
+                </div>
+                <h3 class="text-2xl font-black mb-4">Your Journey</h3>
+                <p class="text-secondary" style="line-height: 1.6;">Access your digital tickets, view past screenings, and manage your schedule.</p>
+                <div class="mt-4 flex items-center gap-2" style="color: var(--accent); font-weight: 700; font-size: var(--size-sm);">
+                    VIEW TICKETS <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </div>
+            </div>
+        </a>
+
+        <div class="glass-panel" style="padding: var(--space-12); border-top: 4px solid var(--success); height: 100%;">
+            <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), transparent); width: 60px; height: 60px; border-radius: 1.25rem; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-6);">
+                <i data-lucide="star" style="color: var(--success); width: 30px; height: 30px;"></i>
+            </div>
+            <h3 class="text-2xl font-black mb-4">Exclusive Perks</h3>
+            <p class="text-secondary" style="line-height: 1.6;">Redeem your club points for free popcorn, merchandise, and premium screenings.</p>
+            <div class="mt-4 flex items-center gap-2" style="color: var(--success); font-weight: 700; font-size: var(--size-sm);">
+                COMING SOON <i data-lucide="lock" style="width: 16px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h2 class="text-3xl font-black mb-8 flex items-center gap-4" style="letter-spacing: -0.02em;">
+            <i data-lucide="film" style="color: var(--primary); width: 28px; height: 28px;"></i>
+            Now Trending
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8);">
+            <div class="glass-panel" style="padding: 0; overflow: hidden;">
+                <div style="height: 180px; background: linear-gradient(to bottom, transparent, var(--bg-dark)), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=800'); background-size: cover; background-position: center;"></div>
+                <div style="padding: var(--space-8);">
+                    <h3 class="text-xl font-black mb-2">Avengers: Endgame</h3>
+                    <p class="text-secondary text-sm mb-4">The epic conclusion to the Infinity Saga.</p>
+                    <div class="flex gap-2" style="flex-wrap: wrap;">
+                        <span class="text-xs font-bold" style="padding: 0.4rem 0.8rem; background: rgba(139, 92, 246, 0.1); color: var(--primary); border-radius: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">2:00 PM</span>
+                        <span class="text-xs font-bold" style="padding: 0.4rem 0.8rem; background: rgba(139, 92, 246, 0.1); color: var(--primary); border-radius: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">6:00 PM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-panel" style="padding: 0; overflow: hidden;">
+                <div style="height: 180px; background: linear-gradient(to bottom, transparent, var(--bg-dark)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&q=80&w=800'); background-size: cover; background-position: center;"></div>
+                <div style="padding: var(--space-8);">
+                    <h3 class="text-xl font-black mb-2">The Dark Knight</h3>
+                    <p class="text-secondary text-sm mb-4">When the menace known as the Joker emerges.</p>
+                    <div class="flex gap-2" style="flex-wrap: wrap;">
+                        <span class="text-xs font-bold" style="padding: 0.4rem 0.8rem; background: rgba(56, 189, 248, 0.1); color: var(--accent); border-radius: 0.75rem; border: 1px solid rgba(56, 189, 248, 0.2);">1:30 PM</span>
+                        <span class="text-xs font-bold" style="padding: 0.4rem 0.8rem; background: rgba(56, 189, 248, 0.1); color: var(--accent); border-radius: 0.75rem; border: 1px solid rgba(56, 189, 248, 0.2);">5:00 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 0; overflow: hidden;">
+                <div style="height: 180px; background: linear-gradient(to bottom, transparent, var(--bg-dark)), url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=800'); background-size: cover; background-position: center;"></div>
+                <div style="padding: var(--space-8);">
+                    <h3 class="text-xl font-black mb-2">Interstellar</h3>
+                    <p class="text-secondary text-sm mb-4">A team of explorers travel through a wormhole.</p>
+                    <div class="flex gap-2" style="flex-wrap: wrap;">
+                        <span class="text-xs font-bold" style="padding: 0.4rem 0.8rem; background: rgba(139, 92, 246, 0.1); color: var(--primary); border-radius: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">3:00 PM</span>
+                        <span class="text-xs font-bold" style="padding: 0.4rem 0.8rem; background: rgba(139, 92, 246, 0.1); color: var(--primary); border-radius: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">7:15 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

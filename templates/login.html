@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Movie Magic{% endblock %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 6rem auto; position: relative;">
+    <!-- Decorative effect -->
+    <div style="position: absolute; top: -50px; left: -50px; width: 100px; height: 100px; background: var(--primary); filter: blur(80px); opacity: 0.3; z-index: -1;"></div>
+    <div style="position: absolute; bottom: -50px; right: -50px; width: 100px; height: 100px; background: var(--accent); filter: blur(80px); opacity: 0.3; z-index: -1;"></div>
+
+    <div class="glass-panel" style="padding: 3.5rem 2.5rem; border: 1px solid rgba(255, 255, 255, 0.1);">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <div style="background: linear-gradient(135deg, var(--primary), var(--accent)); width: 64px; height: 64px; border-radius: 1.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+                <i data-lucide="user" style="color: white; width: 30px; height: 30px;"></i>
+            </div>
+            <h2 style="font-size: 2.25rem; font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -0.02em;">Welcome Back</h2>
+            <p style="color: var(--text-secondary); font-size: 1rem;">Ready for your next cinematic adventure?</p>
+        </div>
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="input-field" placeholder="name@example.com" required>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="input-field" placeholder="••••••••" required>
+            </div>
+
+            <div style="text-align: right; margin-bottom: 2rem;">
+                <a href="#" style="color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-secondary)'">Forgot password?</a>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                Sign In
+                <i data-lucide="log-in" style="width: 20px;"></i>
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); color: var(--text-secondary); font-size: 0.95rem;">
+            New to Movie Magic? <a href="/register" style="color: var(--primary); text-decoration: none; font-weight: 700; border-bottom: 1px solid transparent; transition: all 0.3s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='transparent'">Create an account</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
